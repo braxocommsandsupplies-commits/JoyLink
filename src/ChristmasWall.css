@@ -1,0 +1,397 @@
+
+.christmas-wall {
+  padding: 100px 24px;
+  background: #f5f0e5;
+  color: #20352b;
+}
+
+.wall-heading {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a47b39;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.wall-heading h2 {
+  color: #174c36;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 5vw, 46px);
+  margin: 0 0 14px;
+}
+
+.wall-heading p {
+  color: #68766d;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.wall-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.wall-compose {
+  background: #fffefa;
+  border: 1px solid #e8dfcc;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(32, 53, 43, 0.06);
+  margin-bottom: 45px;
+}
+
+.compose-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.compose-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #e8efe9;
+  color: #174c36;
+  flex-shrink: 0;
+}
+
+.compose-heading h3 {
+  font-size: 18px;
+  color: #174c36;
+  margin: 0 0 5px;
+}
+
+.compose-heading p {
+  font-size: 13px;
+  color: #7b867e;
+  margin: 0;
+}
+
+.wall-compose label {
+  display: block;
+  color: #344c3e;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+.wall-compose input,
+.wall-compose textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #dedfd5;
+  background: #fff;
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #20352b;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.wall-compose input:focus,
+.wall-compose textarea:focus {
+  border-color: #174c36;
+  box-shadow: 0 0 0 3px rgba(23, 76, 54, 0.09);
+}
+
+.wall-compose textarea {
+  resize: vertical;
+  min-height: 115px;
+  line-height: 1.7;
+}
+
+.compose-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.compose-footer span {
+  font-size: 12px;
+  color: #8a938b;
+}
+
+.publish-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 9px;
+  background: #174c36;
+  color: #fffefa;
+  padding: 13px 19px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.publish-button:hover {
+  background: #236448;
+  transform: translateY(-2px);
+}
+
+.wall-feed-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.wall-feed-heading h3 {
+  color: #174c36;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin: 0;
+}
+
+.wall-feed-heading span {
+  color: #8a806e;
+  font-size: 13px;
+}
+
+.wall-posts {
+  display: grid;
+  gap: 18px;
+}
+
+.wall-post {
+  background: #fffefa;
+  border: 1px solid #e8dfcc;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 7px 24px rgba(32, 53, 43, 0.04);
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #174c36;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.post-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.post-author strong {
+  color: #174c36;
+  font-size: 14px;
+}
+
+.post-author span {
+  color: #9a9b91;
+  font-size: 11px;
+}
+
+.delete-post {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #a6aaa3;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.delete-post:hover {
+  background: #f9eaea;
+  color: #a83232;
+}
+
+.post-message {
+  color: #45564b;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  border-top: 1px solid #eee9df;
+  padding: 15px 0;
+}
+
+.post-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: #78847b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+}
+
+button.post-action {
+  cursor: pointer;
+}
+
+.post-action:hover {
+  color: #174c36;
+}
+
+.post-action.liked {
+  color: #a83232;
+}
+
+.post-comments {
+  border-top: 1px solid #eee9df;
+  padding-top: 14px;
+}
+
+.wall-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #647268;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.wall-comment svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #a47b39;
+}
+
+.comment-form {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e5e3d9;
+  background: #fff;
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.comment-form input:focus {
+  border-color: #174c36;
+}
+
+.comment-form button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 9px;
+  background: #e8efe9;
+  color: #174c36;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.comment-form button:hover {
+  background: #174c36;
+  color: #fff;
+}
+
+.wall-empty {
+  text-align: center;
+  background: #fffefa;
+  border: 1px dashed #d9d0bd;
+  border-radius: 16px;
+  padding: 45px 20px;
+  color: #8a806e;
+}
+
+.wall-empty svg {
+  color: #a47b39;
+}
+
+.wall-empty h3 {
+  color: #174c36;
+  margin: 15px 0 8px;
+}
+
+.wall-empty p {
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .christmas-wall {
+    padding: 70px 16px;
+  }
+
+  .wall-compose {
+    padding: 20px 16px;
+  }
+
+  .compose-heading {
+    align-items: flex-start;
+  }
+
+  .compose-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .publish-button {
+    width: 100%;
+  }
+
+  .wall-post {
+    padding: 18px 15px;
+  }
+
+  .post-actions {
+    gap: 16px;
+  }
+
+  .wall-feed-heading h3 {
+    font-size: 20px;
+  }
+}
