@@ -17,6 +17,7 @@
   --dark: #20352b;
   --muted: #718075;
   --white: #fffefa;
+  --header-height: 82px;
 }
 
 * {
@@ -27,7 +28,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 95px;
+  scroll-padding-top: calc(var(--header-height) + 15px);
 }
 
 body {
@@ -58,7 +59,8 @@ img {
 
 .app {
   width: 100%;
-  overflow: hidden;
+  overflow: clip;
+  padding-top: var(--header-height);
 }
 
 .container {
@@ -70,14 +72,18 @@ img {
 
 .site-header {
   width: 100%;
-  min-height: 82px;
+  height: var(--header-height);
+  min-height: var(--header-height);
   background: rgba(255, 254, 250, 0.98);
   display: flex;
   align-items: center;
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 1000;
-  box-shadow: 0 3px 20px rgba(20, 50, 35, 0.06);
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  box-shadow: 0 3px 20px rgba(20, 50, 35, 0.09);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.15);
 }
 
 .nav-container {
@@ -85,7 +91,8 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  min-height: 82px;
+  min-height: var(--header-height);
+  height: 100%;
 }
 
 .brand {
@@ -146,6 +153,32 @@ img {
 .main-nav .nav-cta:hover {
   background: var(--deep-green);
   color: white;
+}
+
+.nav-invite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: #f5f0e5;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-invite-button:hover {
+  background: #e9dfc9;
+  transform: translateY(-2px);
+}
+
+.nav-invite-button svg {
+  width: 15px;
+  height: 15px;
 }
 
 .mobile-menu-toggle {
@@ -451,6 +484,7 @@ img {
 
 .section {
   padding: 95px 0;
+  scroll-margin-top: calc(var(--header-height) + 15px);
 }
 
 .section-heading {
@@ -483,6 +517,7 @@ img {
 
 #greetings {
   background: #fffefa;
+  scroll-margin-top: calc(var(--header-height) + 15px);
 }
 
 /* CHRISTMAS WALL */
@@ -794,6 +829,7 @@ img {
   background: #f0e9d9;
   text-align: center;
   padding: 85px 0;
+  scroll-margin-top: calc(var(--header-height) + 15px);
 }
 
 .join-content {
@@ -886,6 +922,32 @@ img {
   color: #e3c67f;
 }
 
+.footer-invite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  margin: 0 0 15px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--deep-green);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.footer-invite-button:hover {
+  background: #dfbd79;
+  transform: translateY(-2px);
+}
+
+.footer-invite-button svg {
+  width: 16px;
+  height: 16px;
+}
+
 .footer-bottom {
   width: 100%;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -936,9 +998,14 @@ img {
 /* MOBILE NAVIGATION */
 
 @media (max-width: 850px) {
+  :root {
+    --header-height: 72px;
+  }
+
   .site-header,
   .nav-container {
-    min-height: 72px;
+    height: var(--header-height);
+    min-height: var(--header-height);
   }
 
   .mobile-menu-toggle {
@@ -950,16 +1017,18 @@ img {
   .main-nav {
     display: none;
     position: absolute;
-    top: 72px;
+    top: var(--header-height);
     left: 0;
     right: 0;
-    padding: 25px 5%;
+    padding: 20px 5% 25px;
     background: #fffefa;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     box-shadow: 0 15px 20px rgba(0, 0, 0, 0.08);
     white-space: normal;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
   }
 
   .main-nav.open {
@@ -976,6 +1045,13 @@ img {
     margin-top: 14px;
     border: none;
     padding: 14px;
+  }
+
+  .main-nav .nav-invite-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    font-size: 13px;
   }
 
   .hero-content {
@@ -1155,70 +1231,5 @@ textarea:focus-visible {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-}
-
-/* INVITATION LINK BUTTONS */
-
-.nav-invite-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid var(--gold);
-  border-radius: 5px;
-  background: #f5f0e5;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.nav-invite-button:hover {
-  background: #e9dfc9;
-  transform: translateY(-2px);
-}
-
-.nav-invite-button svg {
-  width: 15px;
-  height: 15px;
-}
-
-.footer-invite-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 12px 20px;
-  margin: 0 0 15px;
-  border: 1px solid var(--gold);
-  border-radius: 5px;
-  background: var(--gold);
-  color: var(--deep-green);
-  font-size: 12px;
-  font-weight: 700;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.footer-invite-button:hover {
-  background: #dfbd79;
-  transform: translateY(-2px);
-}
-
-.footer-invite-button svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* MOBILE INVITATION BUTTON */
-
-@media (max-width: 850px) {
-  .main-nav .nav-invite-button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 14px;
-    font-size: 13px;
   }
 }
