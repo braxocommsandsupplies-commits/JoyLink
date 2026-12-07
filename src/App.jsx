@@ -14,7 +14,10 @@ import {
   PartyPopper,
   Globe2,
   Snowflake,
-  UserRoundPlus
+  UserRoundPlus,
+  Copy,
+  Check,
+  MessageCircle
 } from "lucide-react";
 
 import GreetingStudio from "./GreetingStudio";
@@ -28,6 +31,7 @@ import "./App.css";
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [session, setSession] = useState(null);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -35,7 +39,6 @@ function App() {
     setSession(nextSession);
   }, []);
 
-  // WHATSAPP INVITATION
   const inviteMessage = `Hello! 🎄
 
 I'd like to invite you to join me on JoyLink!
@@ -49,6 +52,42 @@ Visit: ${window.location.origin}
 Share the Joy. Connect the World. ❤️`;
 
   const whatsappInviteLink = `https://wa.me/?text=${encodeURIComponent(inviteMessage)}`;
+
+  // COPY INVITATION LINK
+  const copyInviteLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.origin);
+      setLinkCopied(true);
+      closeMenu();
+
+      setTimeout(() => {
+        setLinkCopied(false);
+      }, 3000);
+    } catch (error) {
+      // Fallback for browsers where clipboard access is unavailable
+      const textArea = document.createElement("textarea");
+      textArea.value = window.location.origin;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      const successful = document.execCommand("copy");
+      document.body.removeChild(textArea);
+
+      if (successful) {
+        setLinkCopied(true);
+        closeMenu();
+
+        setTimeout(() => {
+          setLinkCopied(false);
+        }, 3000);
+      } else {
+        alert("Unable to copy the link. Please copy it from your browser address bar.");
+      }
+    }
+  };
 
   return (
     <div className="app">
@@ -69,6 +108,7 @@ Share the Joy. Connect the World. ❤️`;
             className="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X /> : <Menu />}
           </button>
@@ -93,14 +133,31 @@ Share the Joy. Connect the World. ❤️`;
                   Connections
                 </a>
 
+                <button
+                  className="nav-invite-button"
+                  onClick={copyInviteLink}
+                >
+                  {linkCopied ? (
+                    <>
+                      <Check size={16} />
+                      Link Copied!
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={16} />
+                      Invite Friends
+                    </>
+                  )}
+                </button>
+
                 <a
                   href={whatsappInviteLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closeMenu}
                 >
-                  <UserRoundPlus size={16} />
-                  Invite Friends
+                  <MessageCircle size={16} />
+                  Share on WhatsApp
                 </a>
               </>
             )}
@@ -488,8 +545,21 @@ Share the Joy. Connect the World. ❤️`;
               <>
                 <a href="#connections">Member Connections</a>
                 <a href="#my-profile">My Profile</a>
-                <a href={whatsappInviteLink} target="_blank" rel="noopener noreferrer">
-                  Invite Friends
+
+                <button
+                  className="footer-invite-button"
+                  onClick={copyInviteLink}
+                >
+                  <Copy size={15} />
+                  {linkCopied ? "Link Copied!" : "Copy Invitation Link"}
+                </button>
+
+                <a
+                  href={whatsappInviteLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Share on WhatsApp
                 </a>
               </>
             )}

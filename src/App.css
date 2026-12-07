@@ -1157,3 +1157,68 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* INVITATION LINK BUTTONS */
+
+.nav-invite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: #f5f0e5;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-invite-button:hover {
+  background: #e9dfc9;
+  transform: translateY(-2px);
+}
+
+.nav-invite-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.footer-invite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  margin: 0 0 15px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--deep-green);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.footer-invite-button:hover {
+  background: #dfbd79;
+  transform: translateY(-2px);
+}
+
+.footer-invite-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* MOBILE INVITATION BUTTON */
+
+@media (max-width: 850px) {
+  .main-nav .nav-invite-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    font-size: 13px;
+  }
+}
