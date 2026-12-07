@@ -1,13 +1,35 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>joylink</title>
+
+    <meta name="theme-color" content="#20352b" />
+    <meta name="description" content="JoyLink – Share the Joy. Connect the World. Create beautiful greetings, share special moments and build meaningful connections." />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <title>JoyLink – Share the Joy. Connect the World.</title>
   </head>
+
   <body>
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js")
+            .catch((error) => {
+              console.error("JoyLink service worker registration failed:", error);
+            });
+        });
+      }
+    </script>
   </body>
 </html>
